@@ -2,14 +2,14 @@ Adding new API endpoint means that some action is expected to be executed when t
 
 - Create API controller. `BaseCtrl` is located in `src/apps/base_ctrl.js`
 
-```
+```javascript
 class APIAction1 extends BaseCtrl {
 }
 ```
 
 - Add some info regarding the API. This API can then be called from `<api-prefix>/actions/action1` using HTTP POST.
 
-```
+```javascript
 class APIAction1 extends BaseCtrl {
     ...
     static get CLASSINFO() {
@@ -26,7 +26,7 @@ class APIAction1 extends BaseCtrl {
 
 - Create the actual action. It should return promise.
 
-```
+```javascript
 class APIAction1 extends BaseCtrl {
     ...
     action() {
@@ -38,7 +38,7 @@ class APIAction1 extends BaseCtrl {
 
 - Export the controller
 
-```
+```javascript
 module.exports = [
     {
         cls: APIAction1
@@ -48,7 +48,7 @@ module.exports = [
 
 - Import the module in `src/router/api.js` and add to the list of available API routes
 
-```
+```javascript
 const myActionAPIs = require(<name-of-module-where-action1-is-located>);
 const apiRoutes = [].concat(myActionAPIs);
 ```
