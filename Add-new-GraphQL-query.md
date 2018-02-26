@@ -2,7 +2,7 @@ GraphQL API endpoint is available in `/api/graphql`. To improve modularity and m
 
 Typical resolver for a module looks like
 
-```
+```javascript
 module.exports = {
     Query: {
         <query-name>(root, args, context, info) {
@@ -16,7 +16,7 @@ For example, see [resolver for User app](https://github.com/jojanper/draal-jsapp
 
 Example schema for User app looks like this
 
-```
+```javascript
 const Base = require('../../../graphql/base');
 
 const User = `
@@ -36,7 +36,7 @@ module.exports = () => [User, Base];
 Base types are define [here](https://github.com/jojanper/draal-jsapp/blob/master/src/graphql/base.js).
 
 The corresponding `index.js` is typically as follows
-```
+```javascript
 const graphql = exports;
 
 graphql.resolvers = require('./resolvers');
@@ -44,7 +44,7 @@ graphql.schema = require('./schema');
 ```
 
 In module `src/graphql/resolvers.js`, the application resolvers are combined
-```
+```javascript
 const { resolvers: UserResolvers } = require('../apps/user/graphql');
 const { resolvers: AppXResolvers } = require('../apps/<app-x>/graphql');
 
@@ -54,7 +54,7 @@ module.exports = {
 ```
 
 In module `src/graphql/index.js`, everything is finally combined into single exportable schema
-```
+```javascript
 const { makeExecutableSchema } = require('graphql-tools');
 
 const Base = require('./base');
